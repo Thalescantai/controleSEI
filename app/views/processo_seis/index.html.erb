@@ -2,15 +2,44 @@
 
 <% content_for :title, "Processo seis" %>
 
-<h1>Processos S.E.I.</h1>
+<div class="card">
+  <div class="card-header">
+    <h1>Processos S.E.I.</h1>
+  </div>
+  <div class="card-body">
+    <table border="1" cellpadding="5" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Número do Processo</th>
+          <th>Origem</th>
+          <th>Data de Chegada</th>
+          <th>Prazo</th>
+          <th>Prazo Final</th>
+          <th>Situação</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @processo_seis.each do |processo_sei| %>
+          <tr>
+            <td><%= processo_sei.numero_processo %></td>
+            <td><%= processo_sei.origem_processo %></td>
+            <td><%= processo_sei.data_chegada %></td>
+            <td><%= processo_sei.prazo %></td>
+            <td><%= processo_sei.prazo_final %></td>
+            <td><%= processo_sei.situacao %></td>
+            <td>
+              <%= link_to "Visualizar", processo_sei, class: "btn btn-info" %> |
+              <%= link_to "Editar", edit_processo_sei_path(processo_sei), class: "btn btn-warning" %> |
+              <%= link_to "Excluir", processo_sei, method: :delete, data: { confirm: "Tem certeza?" }, class: "btn btn-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
 
-<div id="processo_seis">
-  <% @processo_seis.each do |processo_sei| %>
-    <%= render processo_sei %>
-    <p>
-      <%= link_to "Show this processo sei", processo_sei %>
-    </p>
-  <% end %>
+    <br>
+
+    <%= link_to "Novo Processo S.E.I.", new_processo_sei_path, class: "btn btn-success" %>
+  </div>
 </div>
-
-<%= link_to "New processo sei", new_processo_sei_path %>

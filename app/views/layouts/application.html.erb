@@ -18,12 +18,17 @@
   </head>
 
   <body>
+  <%= render "shared/top" %>
+  <div class="container">
     <%= yield %>
-    <footer class="footer">
+  </div>
+  <%= render "shared/menu" %> <!-- Menu lateral oculto -->
+  <footer class="footer">
     <div class="container text-center">
       <%= image_tag 'logograndegov.jpg', alt: 'Logo Grande Gov', class: 'footer-logo' %>
       <p>Governo do Estado de Rondônia</p>
     </div>
   </footer>
-  </body>
+</body>
+
 </html>

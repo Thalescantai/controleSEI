@@ -14,10 +14,12 @@
  *= require_self
  */
  .footer {
-  background-color: #f8f9fa; /* Cor de fundo do footer */
-  padding: 20px 0; /* Espaçamento interno */
-  position: relative; /* Altera a posição para relativa */
+  background-color: #f8f9fa;
+  padding: 20px 0;
   width: 100%;
+  text-align: center;
+  position: fixed; /* Alternativa ao position: fixed */
+  bottom: 0;
 }
 
 .footer-logo {
@@ -27,7 +29,109 @@
 }
 
 .footer p {
-  margin: 0; /* Remove a margem padrão do parágrafo */
   font-size: 14px; /* Tamanho da fonte */
   color: #6c757d; /* Cor do texto */
+  margin: 0;
+  padding: 0;
+}
+
+/* Topo fixo azul */
+.topbar {
+  background-color: #006699;
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.hamburger-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+.topbar-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Menu lateral */
+.sidebar {
+  height: 100%;
+  width: 250px;
+  position: fixed;
+  top: 0;
+  left: -250px;
+  background-color: #333;
+  color: white;
+  padding-top: 20px;
+  transition: 0.3s;
+}
+
+.sidebar ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 10px;
+}
+
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  display: block;
+}
+
+.sidebar a:hover {
+  background-color: #575757;
+}
+
+/* Botão de fechar */
+.close-btn {
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  float: right;
+  margin-right: 10px;
+}
+body {
+  background-color: #EEEDED;
+  margin: 0;
+  padding: 0;
+}
+.card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 900px;
+}
+
+.card-header {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card-body {
+  overflow-x: auto;
+}
+html, body {
+  height: 100%; /* Faz com que o body ocupe toda a altura da página */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1; /* Faz com que o conteúdo principal ocupe todo o espaço disponível */
+  padding-bottom: 20px; /* Garante que o conteúdo não fique colado no footer */
 }
