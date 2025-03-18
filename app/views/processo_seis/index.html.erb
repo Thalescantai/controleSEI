@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Processo seis" %>
+
+<h1>Processos S.E.I.</h1>
+
+<div id="processo_seis">
+  <% @processo_seis.each do |processo_sei| %>
+    <%= render processo_sei %>
+    <p>
+      <%= link_to "Show this processo sei", processo_sei %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New processo sei", new_processo_sei_path %>

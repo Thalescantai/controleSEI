@@ -1,0 +1,48 @@
+<%= form_with(model: processo_sei) do |form| %>
+  <% if processo_sei.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(processo_sei.errors.count, "error") %> prohibited this processo_sei from being saved:</h2>
+
+      <ul>
+        <% processo_sei.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :numero_processo, style: "display: block" %>
+    <%= form.text_field :numero_processo %>
+  </div>
+
+  <div>
+    <%= form.label :origem_processo, style: "display: block" %>
+    <%= form.text_field :origem_processo %>
+  </div>
+
+  <div>
+    <%= form.label :data_chegada, style: "display: block" %>
+    <%= form.date_field :data_chegada %>
+  </div>
+
+  <div>
+    <%= form.label :prazo, style: "display: block" %>
+    <%= form.date_field :prazo %>
+  </div>
+
+  <div>
+    <%= form.label :prazo_final, style: "display: block" %>
+    <%= form.date_field :prazo_final %>
+  </div>
+
+  <div>
+  <%= form.label :situacao, "Situação", style: "display: block" %>
+  <%= form.select :situacao, options_for_select(["em andamento", "concluído", "pendente"]), {}, { class: "form-control" } %>
+  </div>
+
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

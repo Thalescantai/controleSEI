@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  numero_processo: MyString
+  origem_processo: MyString
+  data_chegada: 2025-03-17
+  prazo: 2025-03-17
+  prazo_final: 2025-03-17
+  situacao: MyString
+
+two:
+  numero_processo: MyString
+  origem_processo: MyString
+  data_chegada: 2025-03-17
+  prazo: 2025-03-17
+  prazo_final: 2025-03-17
+  situacao: MyString
