@@ -2,3 +2,5 @@
 import "@hotwired/turbo-rails"
 import "controllers"
 import "./controllers/menu_controller"
+import "bootstrap"
+

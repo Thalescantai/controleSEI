@@ -1,53 +1,67 @@
 <%= form_with(model: processo_sei) do |form| %>
-<div class="card">
-    <div class="card-header">
-      <h2>Cadastro de Processo SEI</h2>
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h2 class="mb-0">Cadastro de Processo SEI</h2>
     </div>
     
     <div class="card-body">
       <% if processo_sei.errors.any? %>
         <div class="alert alert-danger">
-          <h4><%= pluralize(processo_sei.errors.count, "error") %> prohibited this processo_sei from being saved:</h4>
-          <ul>
+          <h5><i class="fas fa-exclamation-triangle"></i> Ocorreu um erro:</h5>
+          <ul class="mb-0">
             <% processo_sei.errors.each do |error| %>
-              <li><%= error.full_message %></li>
+              <li><%= error.message %></li>
             <% end %>
           </ul>
         </div>
       <% end %>
 
-      <div class="form-group">
-        <%= form.label :numero_processo, "Número do Processo" %>
-        <%= form.text_field :numero_processo, class: "form-control" %>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-group">
+            <%= form.label :numero_processo, "Número do Processo", class: "fw-bold" %>
+            <%= form.text_field :numero_processo, class: "form-control" %>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-group">
+            <%= form.label :origem_processo, "Origem do Processo", class: "fw-bold" %>
+            <%= form.text_field :origem_processo, class: "form-control" %>
+          </div>
+        </div>
       </div>
 
-      <div class="form-group">
-        <%= form.label :origem_processo, "Origem do Processo" %>
-        <%= form.text_field :origem_processo, class: "form-control" %>
+      <div class="row mt-3">
+        <div class="col-md-4">
+          <div class="form-group">
+            <%= form.label :data_chegada, "Data de Chegada", class: "fw-bold" %>
+            <%= form.date_field :data_chegada, class: "form-control" %>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="form-group">
+            <%= form.label :prazo, "Prazo", class: "fw-bold" %>
+            <%= form.date_field :prazo, class: "form-control" %>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="form-group">
+            <%= form.label :prazo_final, "Prazo Final", class: "fw-bold" %>
+            <%= form.date_field :prazo_final, class: "form-control" %>
+          </div>
+        </div>
       </div>
 
-      <div class="form-group">
-        <%= form.label :data_chegada, "Data de Chegada" %>
-        <%= form.date_field :data_chegada, class: "form-control" %>
+      <div class="form-group mt-3">
+        <%= form.label :situacao, "Situação", class: "fw-bold" %>
+        <%= form.select :situacao, options_for_select([["Em andamento", "em andamento"], ["Concluído", "concluído"], ["Finalizado", "finalizado"]], processo_sei.situacao), {}, { class: "form-control" } %>
       </div>
 
-      <div class="form-group">
-        <%= form.label :prazo, "Prazo" %>
-        <%= form.date_field :prazo, class: "form-control" %>
-      </div>
-
-      <div class="form-group">
-        <%= form.label :prazo_final, "Prazo Final" %>
-        <%= form.date_field :prazo_final, class: "form-control" %>
-      </div>
-
-      <div class="form-group">
-        <%= form.label :situacao, "Situação" %>
-        <%= form.select :situacao, options_for_select(["em andamento", "concluído", "pendente"]), {}, { class: "form-control" } %>
-      </div>
-
-      <div class="form-group text-center">
-        <%= form.submit "Salvar", class: "btn btn-primary" %>
+      <div class="text-center mt-4">
+        <%= form.submit "Salvar", class: "btn btn-success btn-lg px-5" %>
       </div>
     </div>
   </div>
