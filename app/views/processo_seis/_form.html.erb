@@ -1,8 +1,9 @@
 <%= form_with(model: processo_sei) do |form| %>
   <div class="card shadow-sm">
-    <div class="card-header bg-primary text-white">
+    <div class="card-header text-white" style="background-color: #006699;">
       <h2 class="mb-0">Cadastro de Processo SEI</h2>
     </div>
+    
     
     <div class="card-body">
       <% if processo_sei.errors.any? %>

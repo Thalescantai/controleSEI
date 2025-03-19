@@ -1,32 +1,48 @@
-<div id="<%= dom_id processo_sei %>">
-  <p>
-    <strong>Numero processo:</strong>
-    <%= processo_sei.numero_processo %>
-  </p>
+<div id="<%= dom_id processo_sei %>" class="card shadow-sm mx-auto" style="max-width: 95%; margin-top: 20px;">
+  <div class="card-header bg-custom-blue text-white">
+    <h3 class="mb-0">Detalhes do Processo SEI</h3>
+  </div>
 
-  <p>
-    <strong>Origem processo:</strong>
-    <%= processo_sei.origem_processo %>
-  </p>
+  <div class="card-body">
+    <p>
+      <strong>Número do Processo:</strong>
+      <%= processo_sei.numero_processo %>
+    </p>
 
-  <p>
-    <strong>Data chegada:</strong>
-    <%= processo_sei.data_chegada %>
-  </p>
+    <p>
+      <strong>Origem do Processo:</strong>
+      <%= processo_sei.origem_processo %>
+    </p>
 
-  <p>
-    <strong>Prazo:</strong>
-    <%= processo_sei.prazo %>
-  </p>
+    <p>
+      <strong>Data de Chegada:</strong>
+      <%= processo_sei.data_chegada.strftime("%d/%m/%Y") %>
+    </p>
 
-  <p>
-    <strong>Prazo final:</strong>
-    <%= processo_sei.prazo_final %>
-  </p>
+    <p>
+      <strong>Prazo:</strong>
+      <%= processo_sei.prazo.strftime("%d/%m/%Y") %>
+    </p>
 
-  <p>
-    <strong>Situacao:</strong>
-    <%= processo_sei.situacao %>
-  </p>
+    <p>
+      <strong>Prazo Final:</strong>
+      <%= processo_sei.prazo_final.strftime("%d/%m/%Y") %>
+    </p>
 
+    <p>
+      <strong>Situação:</strong>
+      <span class="badge 
+        <%= processo_sei.situacao == 'em andamento' ? 'bg-warning' : 
+             processo_sei.situacao == 'concluído' ? 'bg-success' : 
+             'bg-secondary' %>">
+        <%= processo_sei.situacao.humanize %>
+      </span>
+    </p>
+  </div>
 </div>
+<style>
+.bg-custom-blue {
+  background-color: #006699 !important;
+  color: white;
+}
+</style>

@@ -2,9 +2,9 @@
 
 <%= render @processo_sei %>
 
-<div>
-  <%= link_to "Editar para o processo sei", edit_processo_sei_path(@processo_sei) %> |
-  <%= link_to "Voltar para o processo sei", processo_seis_path %>
+<div class="mt-3">
+  <%= link_to "Editar Processo SEI", edit_processo_sei_path(@processo_sei), class: "btn btn-warning btn-sm me-3" %>
+  <%= link_to "Voltar para a Lista de Processos", processo_seis_path, class: "btn btn-secondary btn-sm me-3" %>
 
-  <%= button_to "Destroy this processo sei", @processo_sei, method: :delete %>
+  <%= button_to "Excluir Processo SEI", @processo_sei, method: :delete, data: { confirm: "Tem certeza que deseja excluir este processo?" }, class: "btn btn-danger btn-sm" %>
 </div>
