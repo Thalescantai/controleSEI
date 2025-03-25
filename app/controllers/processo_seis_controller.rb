@@ -1,14 +1,18 @@
 class ProcessoSeisController < ApplicationController
-  before_action :set_processo_sei, only: %i[ show edit update destroy ]
+  before_action :set_processo_sei, only: %i[show edit update destroy]
 
   # GET /processo_seis or /processo_seis.json
   def index
-    @processo_seis = ProcessoSei.all
+    @processo_seis = ProcessoSei.filtered(params).page(params[:page]).per(10)
+    @processo_seis_card_1 = ProcessoSei.where(prazo_final: 15.days.from_now..30.days.from_now)
+    @processo_seis_card_2 = ProcessoSei.where(prazo_final: 3.days.from_now..14.days.from_now)
+    @processo_seis_card_3 = ProcessoSei.where(prazo_final: 1.day.from_now..2.days.from_now)
   end
 
+
+
   # GET /processo_seis/1 or /processo_seis/1.json
-  def show
-  end
+  def show; end
 
   # GET /processo_seis/new
   def new
@@ -16,55 +20,43 @@ class ProcessoSeisController < ApplicationController
   end
 
   # GET /processo_seis/1/edit
-  def edit
-  end
+  def edit; end
 
   # POST /processo_seis or /processo_seis.json
   def create
     @processo_sei = ProcessoSei.new(processo_sei_params)
 
-    respond_to do |format|
-      if @processo_sei.save
-        format.html { redirect_to @processo_sei, notice: "Processo sei was successfully created." }
-        format.json { render :show, status: :created, location: @processo_sei }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @processo_sei.errors, status: :unprocessable_entity }
-      end
+    if @processo_sei.save
+      redirect_to @processo_sei, notice: "Processo SEI foi criado com sucesso."
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
   # PATCH/PUT /processo_seis/1 or /processo_seis/1.json
   def update
-    respond_to do |format|
-      if @processo_sei.update(processo_sei_params)
-        format.html { redirect_to @processo_sei, notice: "Processo sei was successfully updated." }
-        format.json { render :show, status: :ok, location: @processo_sei }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @processo_sei.errors, status: :unprocessable_entity }
-      end
+    if @processo_sei.update(processo_sei_params)
+      redirect_to @processo_sei, notice: "Processo SEI foi atualizado com sucesso."
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 
   # DELETE /processo_seis/1 or /processo_seis/1.json
   def destroy
     @processo_sei.destroy!
-
-    respond_to do |format|
-      format.html { redirect_to processo_seis_path, status: :see_other, notice: "Processo sei was successfully destroyed." }
-      format.json { head :no_content }
-    end
+    redirect_to processo_seis_path, status: :see_other, notice: "Processo SEI foi excluído com sucesso."
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_processo_sei
-      @processo_sei = ProcessoSei.find(params[:id])
-    end
 
-    # Only allow a list of trusted parameters through.
-    def processo_sei_params
-      params.require(:processo_sei).permit(:numero_processo, :origem_processo, :data_chegada, :prazo, :prazo_final, :situacao)
-    end
+  # Use callbacks para carregar o recurso antes de ações específicas
+  def set_processo_sei
+    @processo_sei = ProcessoSei.find(params[:id])
+  end
+
+  # Apenas permitir parâmetros confiáveis
+  def processo_sei_params
+    params.require(:processo_sei).permit(:numero_processo, :origem_processo, :data_chegada, :prazo, :prazo_final, :situacao)
+  end
 end

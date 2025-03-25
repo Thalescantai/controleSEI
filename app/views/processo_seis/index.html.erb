@@ -4,36 +4,58 @@
 
 <div class="container mt-4">
   <div class="row">
-    <div class="col-md-4">
-      <div class="card shadow-sm">
-        <div class="card-header bg-primary text-white text-center">
-          <h5 class="mb-0">Card 1</h5>
-        </div>
-        <div class="card-body text-center">
-          <p>Conteúdo do primeiro card.</p>
-        </div>
-      </div>
+ <div class="col-md-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white text-center">
+      <h5 class="mb-0">30 dias </h5>
     </div>
-    <div class="col-md-4">
-      <div class="card shadow-sm">
-        <div class="card-header bg-success text-white text-center">
-          <h5 class="mb-0">Card 2</h5>
-        </div>
-        <div class="card-body text-center">
-          <p>Conteúdo do segundo card.</p>
-        </div>
-      </div>
+    <div class="card-body text-center">
+      <p><strong><%= @processo_seis_card_1.count %> Processos</strong> com prazo final em até 30 dias.</p>
+
+      <ul class="processo-list">
+        <% @processo_seis_card_1.each do |processo| %>
+          <li><%= processo.numero_processo %> - <%= processo.situacao.humanize %></li>
+        <% end %>
+      </ul>
     </div>
+  </div>
+</div>
+
+
     <div class="col-md-4">
-      <div class="card shadow-sm">
-        <div class="card-header bg-danger text-white text-center">
-          <h5 class="mb-0">Card 3</h5>
-        </div>
-        <div class="card-body text-center">
-          <p>Conteúdo do terceiro card.</p>
-        </div>
-      </div>
+  <div class="card shadow-sm">
+    <div class="card-header bg-success text-white text-center">
+      <h5 class="mb-0">14 dias</h5>
     </div>
+    <div class="card-body text-center">
+      <p><strong><%= @processo_seis_card_2.count %> Processos</strong> com prazo final em até 14 dias.</p>
+
+      <ul class="processo-list">
+        <% @processo_seis_card_2.each do |processo| %>
+          <li><%= processo.numero_processo %> - <%= processo.situacao.humanize %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</div>
+
+    <div class="col-md-4">
+    <div class="card shadow-sm">
+    <div class="card-header bg-danger text-white text-center">
+      <h5 class="mb-0">02 dias</h5>
+    </div>
+    <div class="card-body text-center">
+      <p><strong><%= @processo_seis_card_3.count %> Processos</strong> com prazo final em até 2 dias.</p>
+
+      <ul class="processo-list">
+        <% @processo_seis_card_3.each do |processo| %>
+          <li><%= processo.numero_processo %> - <%= processo.situacao.humanize %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</div>
+
   </div>
 </div>
 
@@ -42,56 +64,133 @@
     <h1 class="mb-0">Processos S.E.I.</h1>
   </div>
   <div class="card-body">
-    <div class="table-responsive">
-      <table class="table table-striped table-hover">
-        <thead class="table-dark">
-          <tr>
-            <th class="border-end">Número do Processo</th>
-            <th class="border-end">Origem</th>
-            <th class="border-end">Data de Chegada</th>
-            <th class="border-end">Prazo</th>
-            <th class="border-end">Prazo Final</th>
-            <th class="border-end">Situação</th>
-            <th class="text-center">Ações</th>
-          </tr>
-        </thead>
-        <tbody>
-          <% @processo_seis.each do |processo_sei| %>
-            <tr>
-              <td class="border-end"><%= processo_sei.numero_processo %></td>
-              <td class="border-end"><%= processo_sei.origem_processo %></td>
-              <td class="border-end"><%= processo_sei.data_chegada.strftime("%d/%m/%Y") %></td>
-              <td class="border-end"><%= processo_sei.prazo.strftime("%d/%m/%Y") %></td>
-              <td class="border-end"><%= processo_sei.prazo_final.strftime("%d/%m/%Y") %></td>
-              <td class="border-end">
-                <span class="badge 
-                  <%= processo_sei.situacao == 'em andamento' ? 'bg-warning' : 
-                       processo_sei.situacao == 'concluído' ? 'bg-success' : 
-                       'bg-secondary' %>">
-                  <%= processo_sei.situacao.humanize %>
-                </span>
-              </td>
-              <td class="text-center">
-                <%= link_to processo_sei, class: "btn btn-info btn-sm" do %>
-                  <i class="bi bi-eye"></i>
-                <% end %>
+    <!-- Card de Busca -->
+    <div class="card shadow-sm mb-4" style="max-width: 95%;">
+      <div class="card-header bg-light">
+        <h5 class="mb-0 text-center">Buscar Processo</h5>
+      </div>
+      <div class="card-body">
+        <%= form_with url: processo_seis_path, method: :get, local: true do |f| %>
+          <div class="row">
+            <!-- Campo Select para Número do Processo -->
+            <div class="col-md-3">
+              <label for="numero_processo">Número do Processo</label>
+              <%= f.select :numero_processo, ProcessoSei.pluck(:numero_processo, :numero_processo), { include_blank: "Selecione" }, class: "form-control" %>
+            </div>
 
-                <%= link_to edit_processo_sei_path(processo_sei), class: "btn btn-warning btn-sm mx-1" do %>
-                  <i class="bi bi-pencil"></i>
-                <% end %>
+            <!-- Campo para Origem -->
+            <div class="col-md-3">
+              <label for="origem_processo">Origem</label>
+              <%= f.text_field :origem_processo, class: "form-control", placeholder: "Digite a origem..." %>
+            </div>
 
-                <%= link_to processo_sei, method: :delete, data: { confirm: "Tem certeza?" }, class: "btn btn-danger btn-sm" do %>
-                  <i class="bi bi-trash"></i>
-                <% end %>
-              </td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
+            <!-- Campo para Data de Chegada -->
+            <div class="col-md-3">
+              <label for="data_chegada">Data de Chegada</label>
+              <%= f.date_field :data_chegada, class: "form-control" %>
+            </div>
+
+            <!-- Campo para Prazo -->
+            <div class="col-md-3">
+              <label for="prazo">Prazo</label>
+              <%= f.date_field :prazo, class: "form-control" %>
+            </div>
+          </div>
+
+          <div class="row mt-3">
+            <!-- Campo para Prazo Final -->
+            <div class="col-md-3">
+              <label for="prazo_final">Prazo Final</label>
+              <%= f.date_field :prazo_final, class: "form-control" %>
+            </div>
+
+            <!-- Campo Select para Situação -->
+            <div class="col-md-3">
+              <label for="situacao">Situação</label>
+              <%= f.select :situacao, ['em andamento', 'concluído', 'finalizado'], { include_blank: "Selecione" }, class: "form-control" %>
+            </div>
+
+            <!-- Botão de Buscar -->
+            <div class="col-md-3 d-flex align-items-end">
+              <button class="btn btn-primary w-100">
+                <i class="bi bi-search"></i> Buscar
+              </button>
+            </div>
+
+            <!-- Botão para Limpar Filtros -->
+            <div class="col-md-3 d-flex align-items-end">
+              <%= link_to "Limpar", processo_seis_path, class: "btn btn-secondary w-100" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
     </div>
-
     <div class="text-center mt-3">
-      <%= link_to "Novo Processo S.E.I.", new_processo_sei_path, class: "btn btn-success btn-lg" %>
-    </div>
+        <%= link_to "Novo Processo S.E.I.", new_processo_sei_path, class: "btn btn-success btn-lg" %>
+      </div>
+    <div class="card-body">
+  <!-- Tabela de Processos com Scroll -->
+  <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+    <table class="table table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th class="border-end">Número do Processo</th>
+          <th class="border-end">Origem</th>
+          <th class="border-end">Data de Chegada</th>
+          <th class="border-end">Prazo</th>
+          <th class="border-end">Prazo Final</th>
+          <th class="border-end">Situação</th>
+          <th class="text-center">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @processo_seis.each do |processo_sei| %>
+          <tr>
+            <td class="border-end"><%= processo_sei.numero_processo %></td>
+            <td class="border-end"><%= processo_sei.origem_processo %></td>
+            <td class="border-end">
+              <%= processo_sei.data_chegada.present? ? processo_sei.data_chegada.strftime("%d/%m/%Y") : "Data não disponível" %>
+            </td>
+            <td class="border-end">
+              <%= processo_sei.prazo.present? ? processo_sei.prazo.strftime("%d/%m/%Y") : "Prazo não disponível" %>
+            </td>
+            <td class="border-end">
+              <%= processo_sei.prazo_final.present? ? processo_sei.prazo_final.strftime("%d/%m/%Y") : "Prazo final não disponível" %>
+            </td>
+
+            <td class="border-end">
+              <span class="badge 
+                <%= processo_sei.situacao == 'em andamento' ? 'bg-warning' : 
+                     processo_sei.situacao == 'concluído' ? 'bg-success' : 
+                     'bg-secondary' %>">
+                <%= processo_sei.situacao.humanize %>
+              </span>
+            </td>
+            <td class="text-center">
+              <%= link_to processo_sei, class: "btn btn-info btn-sm" do %>
+                <i class="bi bi-eye"></i>
+              <% end %>
+
+              <%= link_to edit_processo_sei_path(processo_sei), class: "btn btn-warning btn-sm mx-1" do %>
+                <i class="bi bi-pencil"></i>
+              <% end %>
+
+              <%= link_to processo_sei, method: :delete, data: { confirm: "Tem certeza?" }, class: "btn btn-danger btn-sm" do %>
+                <i class="bi bi-trash"></i>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginação -->
+  <div class="text-center mt-3">
+  <%= paginate @processo_seis %>
+</div>
+
+</div>
+
   </div>
 </div>

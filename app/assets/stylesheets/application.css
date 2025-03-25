@@ -13,6 +13,9 @@
  *= require_tree .
  *= require_self
  */
+ /* application.scss ou application.css */
+@import "pagination";
+
  .footer {
   background-color: #f8f9fa;
   padding: 20px 0;
@@ -139,3 +142,49 @@ html, body {
   flex: 1; /* Faz com que o conteúdo principal ocupe todo o espaço disponível */
   padding-bottom: 20px; /* Garante que o conteúdo não fique colado no footer */
 }
+.processo-list {
+  list-style-type: disc;    /* Bolinhas ao lado dos itens */
+  padding-left: 20px;       /* Ajusta a distância das bolinhas */
+  max-height: 150px;        /* Limita a altura da lista */
+  overflow-y: auto;         /* Habilita o scroll vertical */
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding-left: 0;
+  margin-top: 20px;
+}
+
+.pagination li {
+  margin: 0 5px;
+}
+
+.pagination li a,
+.pagination li span {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #007bff;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.pagination li a:hover {
+  background-color: #f1f1f1;
+}
+
+.pagination .active span {
+  background-color: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
+.pagination .disabled span {
+  color: #ccc;
+  pointer-events: none;
+}
+
