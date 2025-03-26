@@ -3,10 +3,16 @@ class ProcessoSeisController < ApplicationController
 
   # GET /processo_seis or /processo_seis.json
   def index
-    @processo_seis = ProcessoSei.filtered(params).page(params[:page]).per(10)
+    @processo_seis = ProcessoSei.filtered(params).page(params[:page]).per(50)
     @processo_seis_card_1 = ProcessoSei.where(prazo_final: 15.days.from_now..30.days.from_now)
     @processo_seis_card_2 = ProcessoSei.where(prazo_final: 3.days.from_now..14.days.from_now)
-    @processo_seis_card_3 = ProcessoSei.where(prazo_final: 1.day.from_now..2.days.from_now)
+    @processo_seis_card_3 = ProcessoSei.where(prazo_final: Date.today..2.days.from_now)
+    # Listas para os selects
+    @numero_processos = ProcessoSei.pluck(:numero_processo).uniq
+    @origens = ProcessoSei.pluck(:origem_processo).uniq
+    @datas_chegada = ProcessoSei.pluck(:data_chegada).uniq
+    @prazos = ProcessoSei.pluck(:prazo).uniq
+    @prazos_finais = ProcessoSei.pluck(:prazo_final).uniq
   end
 
 

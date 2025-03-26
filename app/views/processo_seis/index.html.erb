@@ -81,19 +81,19 @@
             <!-- Campo para Origem -->
             <div class="col-md-3">
               <label for="origem_processo">Origem</label>
-              <%= f.text_field :origem_processo, class: "form-control", placeholder: "Digite a origem..." %>
+              <%= f.select :origem_processo, @origens.map { |o| [o, o] }, { include_blank: "Selecione" }, class: "form-control" %>
             </div>
 
             <!-- Campo para Data de Chegada -->
             <div class="col-md-3">
               <label for="data_chegada">Data de Chegada</label>
-              <%= f.date_field :data_chegada, class: "form-control" %>
+              <%= f.select :data_chegada, @datas_chegada.map { |dc| [dc, dc] }, { include_blank: "Selecione" }, class: "form-control" %>
             </div>
 
             <!-- Campo para Prazo -->
             <div class="col-md-3">
               <label for="prazo">Prazo</label>
-              <%= f.date_field :prazo, class: "form-control" %>
+              <%= f.select :prazo, @prazos.map { |p| [p, p] }, { include_blank: "Selecione" }, class: "form-control" %>
             </div>
           </div>
 
@@ -101,7 +101,7 @@
             <!-- Campo para Prazo Final -->
             <div class="col-md-3">
               <label for="prazo_final">Prazo Final</label>
-              <%= f.date_field :prazo_final, class: "form-control" %>
+              <%= f.select :prazo_final, @prazos_finais.map { |pf| [pf, pf] }, { include_blank: "Selecione" }, class: "form-control" %>
             </div>
 
             <!-- Campo Select para Situação -->
@@ -145,7 +145,17 @@
       </thead>
       <tbody>
         <% @processo_seis.each do |processo_sei| %>
-          <tr>
+          <% row_class = if (15.days.from_now..30.days.from_now).cover?(processo_sei.prazo_final)
+                           "table-primary" # Azul
+                         elsif (3.days.from_now..14.days.from_now).cover?(processo_sei.prazo_final)
+                           "table-success" # Verde
+                         elsif (Date.today..2.days.from_now).cover?(processo_sei.prazo_final)
+                           "table-danger" # Vermelho (agora inclui hoje)
+                         else
+                           "" # Sem classe adicional
+                         end %>
+      
+          <tr class="<%= row_class %>">
             <td class="border-end"><%= processo_sei.numero_processo %></td>
             <td class="border-end"><%= processo_sei.origem_processo %></td>
             <td class="border-end">
@@ -157,7 +167,6 @@
             <td class="border-end">
               <%= processo_sei.prazo_final.present? ? processo_sei.prazo_final.strftime("%d/%m/%Y") : "Prazo final não disponível" %>
             </td>
-
             <td class="border-end">
               <span class="badge 
                 <%= processo_sei.situacao == 'em andamento' ? 'bg-warning' : 
@@ -170,18 +179,19 @@
               <%= link_to processo_sei, class: "btn btn-info btn-sm" do %>
                 <i class="bi bi-eye"></i>
               <% end %>
-
+      
               <%= link_to edit_processo_sei_path(processo_sei), class: "btn btn-warning btn-sm mx-1" do %>
                 <i class="bi bi-pencil"></i>
               <% end %>
-
+      
               <%= link_to processo_sei, method: :delete, data: { confirm: "Tem certeza?" }, class: "btn btn-danger btn-sm" do %>
                 <i class="bi bi-trash"></i>
               <% end %>
             </td>
           </tr>
         <% end %>
-      </tbody>
+      </tbody>     
+      
     </table>
   </div>
 
