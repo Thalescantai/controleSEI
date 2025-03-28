@@ -58,7 +58,7 @@
 
       <div class="form-group mt-3">
         <%= form.label :situacao, "Situação", class: "fw-bold" %>
-        <%= form.select :situacao, options_for_select([["Em andamento", "em andamento"], ["Concluído", "concluído"], ["Finalizado", "finalizado"]], processo_sei.situacao), {}, { class: "form-control" } %>
+        <%= form.select :situacao, options_for_select([["Em andamento", "em andamento"], ["Concluído", "concluído"], ["Finalizado", "finalizado"], ["Por assinar", "Por assinar"]], processo_sei.situacao), {}, { class: "form-control" } %>
       </div>
 
       <div class="text-center mt-4">
