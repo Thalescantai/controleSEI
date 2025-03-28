@@ -61,6 +61,11 @@
         <%= form.select :situacao, options_for_select([["Em andamento", "em andamento"], ["Concluído", "concluído"], ["Finalizado", "finalizado"], ["Por assinar", "Por assinar"]], processo_sei.situacao), {}, { class: "form-control" } %>
       </div>
 
+      <div class="form-group mt-3">
+        <%= form.label :observacao, "Observação", class: "fw-bold" %>
+        <%= form.text_area :observacao, class: "form-control", rows: 3 %>
+      </div>
+    
       <div class="text-center mt-4">
         <%= form.submit "Salvar", class: "btn btn-success btn-lg px-5" %>
       </div>

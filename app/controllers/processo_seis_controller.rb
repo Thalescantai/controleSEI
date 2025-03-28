@@ -18,7 +18,9 @@ class ProcessoSeisController < ApplicationController
 
 
   # GET /processo_seis/1 or /processo_seis/1.json
-  def show; end
+  def show
+    @processo_sei = ProcessoSei.find(params[:id])
+  end
 
   # GET /processo_seis/new
   def new
@@ -63,6 +65,6 @@ class ProcessoSeisController < ApplicationController
 
   # Apenas permitir parâmetros confiáveis
   def processo_sei_params
-    params.require(:processo_sei).permit(:numero_processo, :origem_processo, :data_chegada, :prazo, :prazo_final, :situacao)
+    params.require(:processo_sei).permit(:numero_processo, :origem_processo, :data_chegada, :prazo, :prazo_final, :situacao, :observacao)
   end
 end
