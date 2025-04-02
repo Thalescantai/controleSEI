@@ -65,6 +65,6 @@ class ProcessoSeisController < ApplicationController
 
   # Apenas permitir parâmetros confiáveis
   def processo_sei_params
-    params.require(:processo_sei).permit(:numero_processo, :origem_processo, :data_chegada, :prazo, :prazo_final, :situacao, :observacao)
+    params.require(:processo_sei).permit(:numero_processo, :origem_processo, :data_chegada, :prazo, :prazo_final, :situacao, :observacao, :associado, :responsavel)
   end
 end
