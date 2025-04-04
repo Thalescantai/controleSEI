@@ -142,11 +142,19 @@ html, body {
   flex: 1; /* Faz com que o conteúdo principal ocupe todo o espaço disponível */
   padding-bottom: 20px; /* Garante que o conteúdo não fique colado no footer */
 }
+
 .processo-list {
-  list-style-type: disc;    /* Bolinhas ao lado dos itens */
-  padding-left: 20px;       /* Ajusta a distância das bolinhas */
-  max-height: 150px;        /* Limita a altura da lista */
-  overflow-y: auto;         /* Habilita o scroll vertical */
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 0;
+  max-height: 6.5em;      /* Altura aproximada para 4 itens (4 x 1.5em + margens) */
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.processo-list li {
+  line-height: 1.5em;     /* Define altura consistente para cada item */
+  margin-bottom: 4px;     /* Espaço entre os itens */
 }
 
 .pagination {
