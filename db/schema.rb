@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_04_01_190116) do
+ActiveRecord::Schema[7.2].define(version: 2025_04_09_135215) do
   create_table "processo_seis", force: :cascade do |t|
     t.string "numero_processo"
     t.string "origem_processo"
@@ -23,5 +23,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_04_01_190116) do
     t.string "observacao"
     t.string "associado"
     t.string "responsavel"
+    t.string "localizacao"
+    t.string "assunto"
   end
 end

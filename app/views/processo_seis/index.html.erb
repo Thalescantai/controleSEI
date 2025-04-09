@@ -126,17 +126,30 @@
               </div>
             </div>
             <div class="row mt-3">
-            <div class="col-md-3 d-flex align-items-end">
-              <button class="btn btn-primary w-100">
-                <i class="bi bi-search"></i> Buscar
-              </button>
+              <!-- Campo para Localização -->
+              <div class="col-md-3">
+                <label for="localizacao">Localização</label>
+                <%= f.select :localizacao, ProcessoSei.pluck(:localizacao, :localizacao).uniq.compact, { include_blank: "Selecione" }, class: "form-control" %>
+              </div>
+            
+              <!-- Campo para Assunto -->
+              <div class="col-md-3">
+                <label for="assunto">Assunto</label>
+                <%= f.select :assunto, ProcessoSei.pluck(:assunto, :assunto).uniq.compact, { include_blank: "Selecione" }, class: "form-control" %>
+              </div>
+              
+              <div class="col-md-3 d-flex align-items-end">
+                <button class="btn btn-primary w-100">
+                  <i class="bi bi-search"></i> Buscar
+                </button>
+              </div>
+              
+              <!-- Botão para Limpar Filtros -->
+              <div class="col-md-3 d-flex align-items-end">
+                <%= link_to "Limpar", processo_seis_path, class: "btn btn-secondary w-100" %>
+              </div>
             </div>
-  
-            <!-- Botão para Limpar Filtros -->
-            <div class="col-md-3 d-flex align-items-end">
-              <%= link_to "Limpar", processo_seis_path, class: "btn btn-secondary w-100" %>
-            </div>
-          </div></div>
+          </div>
             <!-- Botão de Buscar -->
         <% end %>
       </div>
@@ -156,6 +169,8 @@
           <th class="border-end">Prazo</th>
           <th class="border-end">Prazo Final</th>
           <th class="border-end">Associado</th>
+          <th class="border-end">Localização</th>
+          <th class="border-end">Assunto</th>
           <th class="border-end">Responsável</th>
           <th class="border-end">Situação</th>
           <th class="text-center">Ações</th>
@@ -186,6 +201,8 @@
               <%= processo_sei.prazo_final.present? ? processo_sei.prazo_final.strftime("%d/%m/%Y") : "Prazo final não disponível" %>
             </td>
             <td class="border-end"><%= processo_sei.associado.presence || "Não informado" %></td>
+            <td class="border-end"><%= processo_sei.localizacao.presence || "Não informado" %></td>
+            <td class="border-end"><%= processo_sei.assunto.presence || "Não informado" %></td>
             <td class="border-end"><%= processo_sei.responsavel.presence || "Não informado" %></td>
             <td class="border-end">
               <span class="badge 
